@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /storage/
+
+Sitemap: https://b2b-potapov-event.ru/sitemap.xml

@@ -1,0 +1,30 @@
+# Системные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы и IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Локальное окружение и секреты
+.env
+.env.*
+!.env.example
+
+# Служебные данные сайта (заявки, логи) — не в репозиторий
+storage/*
+!storage/.gitkeep
+!storage/.htaccess
+
+# Исходники лендинга (дизайн-прототип, в проде не нужны)
+claud_src/
+
+# Промпты и служебные заметки
+promts/
+
+# Зависимости
+vendor/
+node_modules/

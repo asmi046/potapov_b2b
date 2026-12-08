@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Медиакит — печатные страницы A4 (210×297 мм)
+   ========================================================================== */
+
+@page { size: A4 portrait; margin: 0; }
+
+.mk-body {
+  margin: 0;
+  background: #1B1B1B;
+  color: #F2F0EC;
+  font-family: 'Golos Text', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mk-body a { color: #F2F0EC; text-decoration: none; }
+
+.mk-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(10, 10, 10, .95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(242, 240, 236, .12);
+}
+
+.mk-toolbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mk-toolbar-title { font-weight: 700; font-size: 15px; margin-right: auto; }
+
+.mk-toolbar-hint { font-size: 13px; color: #9E9A93; }
+
+.mk-toolbar-back { font-size: 14px; color: #BDB9B2; border-bottom: 1px solid rgba(242, 240, 236, .35); }
+
+.mk-toolbar-btn {
+  cursor: pointer;
+  background: #F2F0EC;
+  color: #0A0A0A;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 0;
+}
+
+.mk-pages { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 0 60px; }
+
+/* ------------------------------------------------------------- страница */
+
+.mk-page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: #0A0A0A;
+  color: #F2F0EC;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
+  flex: none;
+}
+
+.mk-flex { display: flex; flex-direction: column; }
+
+.mk-pad {
+  height: 100%;
+  padding: 14mm;
+  display: flex;
+  flex-direction: column;
+  gap: 8mm;
+}
+
+.mk-pad-tight { padding: 2mm 14mm 14mm; gap: 5mm; }
+
+.mk-grow { flex: 1; }
+
+.mk-col { display: flex; flex-direction: column; gap: 7mm; }
+
+.mk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 500 8.5pt 'JetBrains Mono', monospace;
+  letter-spacing: .12em;
+  color: #9E9A93;
+}
+
+.mk-kicker {
+  font: 500 8.5pt 'JetBrains Mono', monospace;
+  letter-spacing: .12em;
+  color: #9E9A93;
+}
+
+.mk-kicker-soft { color: #CFCBC4; }
+
+.mk-h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 28pt;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+.mk-p {
+  margin: 0;
+  font-size: 12pt;
+  line-height: 1.55;
+  color: #CFCBC4;
+}
+
+.mk-p.mk-awards-lead { max-width: 140mm; }
+
+/* ------------------------------------------------------------- обложка */
+
+.mk-cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 30%; }
+
+.mk-cover-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(10, 10, 10, .55), rgba(10, 10, 10, 0) 22%, rgba(10, 10, 10, 0) 52%, #0A0A0A 84%);
+}
+
+.mk-cover-top {
+  position: absolute;
+  top: 14mm;
+  left: 14mm;
+  right: 14mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mk-cover-mark { display: flex; align-items: stretch; height: 7mm; }
+
+/* Фирменный штрихкод (та же пропорция, что и на лендинге). */
+.brand-mark {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  aspect-ratio: 104 / 24;
+  overflow: hidden;
+}
+
+.mk-cover-bottom {
+  position: absolute;
+  left: 14mm;
+  right: 14mm;
+  bottom: 16mm;
+  display: flex;
+  flex-direction: column;
+  gap: 6mm;
+}
+
+.mk-cover-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 58pt;
+  line-height: .92;
+  letter-spacing: -.045em;
+}
+
+.mk-cover-lead {
+  margin: 0;
+  max-width: 130mm;
+  font-size: 12.5pt;
+  line-height: 1.5;
+  color: #E4E0D9;
+}
+
+/* ---------------------------------------------------------- биография */
+
+.mk-bio {
+  display: grid;
+  grid-template-columns: 62mm minmax(0, 1fr);
+  gap: 9mm;
+  align-items: start;
+}
+
+.mk-bio-photo { position: relative; height: 118mm; overflow: hidden; }
+
+.mk-bio-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 39% 50%; }
+
+.mk-bio-text { display: flex; flex-direction: column; gap: 5mm; }
+
+.mk-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(242, 240, 236, .25);
+}
+
+.mk-stat { padding: 4mm 4mm 0 0; display: flex; flex-direction: column; gap: 1.5mm; }
+
+.mk-stat-v { font-weight: 700; font-size: 15pt; }
+
+.mk-stat-d { font-size: 10pt; color: #9E9A93; line-height: 1.35; }
+
+.mk-rows { display: flex; flex-direction: column; border-top: 1px solid rgba(242, 240, 236, .25); }
+
+.mk-row {
+  display: grid;
+  grid-template-columns: 38mm minmax(0, 1fr);
+  gap: 6mm;
+  padding: 4.6mm 0;
+  border-bottom: 1px solid rgba(242, 240, 236, .14);
+}
+
+.mk-row:last-child { padding-bottom: 0; }
+
+.mk-row-k {
+  font: 500 8.5pt 'JetBrains Mono', monospace;
+  color: #9E9A93;
+  letter-spacing: .06em;
+  padding-top: 1mm;
+}
+
+.mk-row-body { display: flex; flex-direction: column; gap: 1mm; }
+
+.mk-row-t { font-weight: 600; font-size: 12.5pt; }
+
+.mk-row-d { font-size: 10.5pt; color: #BDB9B2; line-height: 1.4; }
+
+/* ------------------------------------------------------------ форматы */
+
+.mk-band { position: relative; height: 112mm; flex: none; overflow: hidden; }
+
+.mk-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+
+.mk-band-shade { position: absolute; inset: 0; background: linear-gradient(rgba(10, 10, 10, 0) 50%, #0A0A0A); }
+
+.mk-band-label {
+  position: absolute;
+  top: 14mm;
+  left: 14mm;
+  font: 500 8.5pt 'JetBrains Mono', monospace;
+  letter-spacing: .12em;
+}
+
+.mk-formats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 9mm;
+  border-top: 1px solid rgba(242, 240, 236, .25);
+}
+
+.mk-format {
+  padding: 4.2mm 0;
+  border-bottom: 1px solid rgba(242, 240, 236, .14);
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.mk-format-t { font-weight: 700; font-size: 12.5pt; }
+
+.mk-format-d { font-size: 10.5pt; line-height: 1.4; color: #BDB9B2; }
+
+.mk-price {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+  border-top: 1px solid #F2F0EC;
+  padding-top: 5mm;
+}
+
+.mk-price > div { display: flex; flex-direction: column; gap: 1.5mm; }
+
+.mk-price-v { font-weight: 700; font-size: 26pt; letter-spacing: -.03em; line-height: 1; }
+
+.mk-price-note { max-width: 78mm; font-size: 10.5pt; line-height: 1.45; color: #BDB9B2; text-align: right; }
+
+/* ------------------------------------------------------------ награды */
+
+.mk-awards { display: flex; flex-direction: column; border-top: 1px solid rgba(242, 240, 236, .25); }
+
+.mk-award {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27mm;
+  gap: 8mm;
+  align-items: center;
+  padding: 4.5mm 0;
+  border-bottom: 1px solid rgba(242, 240, 236, .14);
+}
+
+.mk-award-body { display: flex; flex-direction: column; gap: 1.4mm; }
+
+.mk-award-k { font: 500 8.5pt 'JetBrains Mono', monospace; color: #9E9A93; letter-spacing: .06em; }
+
+.mk-award-t { font-weight: 600; font-size: 14pt; line-height: 1.25; }
+
+.mk-award-d { font-size: 10.5pt; color: #BDB9B2; }
+
+.mk-qr { background: #FFFFFF; padding: 1.6mm; display: block; width: 100%; }
+
+.mk-qr img { display: block; width: 100%; height: auto; }
+
+.mk-fill-photo { position: relative; flex: 1 1 0; min-height: 30mm; overflow: hidden; }
+
+.mk-fill-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+
+/* ------------------------------------------------------- как работаем */
+
+.mk-grid-photos {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2mm;
+  background: #0A0A0A;
+}
+
+.mk-grid-photos img { display: block; width: 100%; height: auto; }
+
+.mk-grid-label {
+  position: absolute;
+  top: 14mm;
+  left: 14mm;
+  background: #0A0A0A;
+  padding: 1.6mm 2.4mm;
+  font: 500 8.5pt 'JetBrains Mono', monospace;
+  letter-spacing: .12em;
+}
+
+.mk-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #F2F0EC;
+}
+
+.mk-step { padding: 4mm 4mm 0 0; display: flex; flex-direction: column; gap: 1.5mm; }
+
+.mk-step-n { font: 500 8.5pt 'JetBrains Mono', monospace; color: #9E9A93; }
+
+.mk-step-t { font-weight: 700; font-size: 15pt; }
+
+.mk-step-d { font-size: 10pt; color: #BDB9B2; line-height: 1.4; }
+
+.mk-bottom {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10mm;
+  align-items: end;
+  border-top: 1px solid rgba(242, 240, 236, .25);
+  padding-top: 6mm;
+}
+
+.mk-contacts { display: flex; flex-direction: column; gap: 2.4mm; font-size: 13pt; }
+
+.mk-contacts-note { font-size: 10.5pt; color: #9E9A93; margin-top: 1mm; }
+
+.mk-qrs { display: flex; gap: 6mm; }
+
+.mk-qr-item { display: flex; flex-direction: column; gap: 2mm; align-items: center; width: 25mm; }
+
+.mk-qr-label { font: 500 8pt 'JetBrains Mono', monospace; color: #BDB9B2; letter-spacing: .06em; }
+
+/* -------------------------------------------------------------- печать */
+
+@media print {
+  .mk-body { background: #FFFFFF; }
+
+  .mk-toolbar { display: none; }
+
+  .mk-pages { display: block; padding: 0; gap: 0; }
+
+  .mk-page {
+    box-shadow: none;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .mk-page:last-child { break-after: auto; page-break-after: auto; }
+}
