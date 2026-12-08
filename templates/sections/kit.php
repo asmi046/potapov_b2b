@@ -1,6 +1,7 @@
 <?php
 /** @var array $kit */
 ?>
+<!--
 <section class="section kit" id="kit">
   <div class="kit-bg" aria-hidden="true">
     <?= picture(
@@ -32,5 +33,15 @@
         <a href="<?= e($kit['cta_secondary']['href']) ?>" class="text-link text-link-light" target="_blank" rel="noopener"><?= e($kit['cta_secondary']['title']) ?></a>
       </div>
     </div>
+  </div>
+</section>
+-->
+
+<section class="section promo" id="promo">
+  <div class="promo-frame">
+    <iframe src="https://kinescope.io/embed/nSQvt1pT1mr6niDfq7Eskt"
+            title="Промо Александра Потапова"
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock"
+            allowfullscreen="true" loading="lazy"></iframe>
   </div>
 </section>

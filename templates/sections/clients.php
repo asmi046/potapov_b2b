@@ -17,18 +17,16 @@
     ) ?>
   </div>
 
-  <div class="marquee" data-marquee>
+  <div class="marquee">
     <div class="marquee-track">
-      <?php for ($copy = 0; $copy < 2; $copy++): ?>
-        <div class="marquee-set" <?= $copy ? 'aria-hidden="true"' : '' ?>>
-          <?php foreach ($clients['logos'] as $logo): ?>
-          <div class="marquee-item">
-            <img src="/assets/img/clients/<?= e($logo['file']) ?>.webp" alt="<?= e($logo['alt']) ?>"
-                 height="<?= (int) $logo['h'] ?>" loading="lazy" decoding="async">
-          </div>
-          <?php endforeach; ?>
+      <div class="marquee-set">
+        <?php foreach ($clients['logos'] as $logo): ?>
+        <div class="marquee-item">
+          <img src="/assets/img/clients/<?= e($logo['file']) ?>.webp" alt="<?= e($logo['alt']) ?>"
+               height="<?= (int) $logo['h'] ?>" loading="lazy" decoding="async">
         </div>
-      <?php endfor; ?>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>

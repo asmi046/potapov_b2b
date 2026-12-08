@@ -774,33 +774,50 @@ legend { padding: 0; }
   overflow: hidden;
   border-top: 1px solid rgba(242, 240, 236, .14);
   border-bottom: 1px solid rgba(242, 240, 236, .14);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 36s linear infinite;
+.marquee-track { display: block; }
+
+.marquee-set {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
 }
-
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-.marquee-set { display: flex; align-items: center; flex: none; }
 
 .marquee-item {
-  height: 140px;
-  padding: 0 clamp(36px, 5vw, 72px);
   display: flex;
   align-items: center;
-  flex: none;
+  justify-content: center;
+  min-height: 140px;
+  padding: clamp(16px, 3vw, 40px) clamp(12px, 2vw, 24px);
 }
 
-.marquee-item img { opacity: .85; width: auto; }
+.marquee-item img {
+  opacity: .8;
+  width: auto;
+  max-width: 100%;
+  transition: opacity .3s ease;
+}
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.marquee-item:hover img { opacity: 1; }
+
+/* ---------------------------------------------------------------- промо */
+
+.promo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-card);
+  border: 1px solid rgba(242, 240, 236, .1);
+  overflow: hidden;
+}
+
+.promo-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 /* ------------------------------------------------------- фильтр качества */
@@ -1165,6 +1182,10 @@ legend { padding: 0; }
 
   .hero { grid-template-columns: 1fr; }
 
+  .marquee-set { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .marquee-item { min-height: 110px; }
+
   .hero-media { min-height: 60vw; order: -1; }
 
   .hero-fade { display: none; }
@@ -1193,7 +1214,9 @@ legend { padding: 0; }
 
   .gallery-btn { width: 42px; height: 42px; }
 
-  .marquee-item { height: 96px; padding: 0 28px; }
+  .marquee-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .marquee-item { min-height: 88px; padding: 16px 12px; }
 
   .label-line { display: none; }
 
